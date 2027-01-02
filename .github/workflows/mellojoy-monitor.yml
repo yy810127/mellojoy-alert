@@ -1,0 +1,20 @@
+name: Mellojoy Stock Monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '55 2 * * *' # 日本時間 11:55 起動
+    - cron: '55 3 * * *' # 日本時間 12:55 起動
+    - cron: '55 4 * * *' # 日本時間 13:55 起動
+jobs:
+  check-stock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run monitor script
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          TARGET_KEYWORDS: ${{ secrets.TARGET_KEYWORDS }}
+        run: node mellojoy_monitor.js
